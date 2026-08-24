@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Michael's Internship Journey</title>
+
+    <!-- Leaflet Map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+
+        /* =========================================
+           GLOBAL
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background: #0b0f19;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        ::selection {
+            background: #6c63ff;
+            color: white;
+        }
+
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(14px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #6c63ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 100px 20px;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 20% 30%,
+                    rgba(108,99,255,0.20),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(0,200,255,0.12),
+                    transparent 30%
+                );
+        }
+
+        /* Digital grid */
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(108,99,255,0.07) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(108,99,255,0.07) 1px,
+                    transparent 1px
+                );
+
+            background-size: 50px 50px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent
+                );
+
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 950px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+
+            padding: 8px 18px;
+
+            border: 1px solid rgba(108,99,255,0.5);
+            border-radius: 30px;
+
+            color: #aaa;
+
+            margin-bottom: 30px;
+
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 8vw, 105px);
+
+            line-height: 0.95;
+
+            margin-bottom: 30px;
+
+            letter-spacing: -3px;
+        }
+
+        .hero h1 span {
+            color: #6c63ff;
+        }
+
+        .hero p {
+            color: #999;
+
+            font-size: 20px;
+
+            max-width: 700px;
+
+            margin: auto;
+        }
+
+        .scroll-button {
+            display: inline-block;
+
+            margin-top: 40px;
+
+            padding: 14px 28px;
+
+            background: #6c63ff;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .scroll-button:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 12px 35px rgba(108,99,255,0.35);
+        }
+
+
+        /* =========================================
+           GENERAL SECTIONS
+        ========================================= */
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+
+            padding: 110px 30px;
+        }
+
+        .section-title {
+            margin-bottom: 50px;
+        }
+
+        .section-number {
+            color: #6c63ff;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 45px;
+
+            margin-top: 5px;
+
+            line-height: 1.1;
+        }
+
+        .section-title p {
+            color: #777;
+
+            max-width: 650px;
+
+            margin-top: 12px;
+        }
+
+
+        /* =========================================
+           ORGANIZATION
+        ========================================= */
+
+        .org-card {
+            background: #121827;
+
+            border: 1px solid #20283a;
+
+            border-radius: 20px;
+
+            padding: 40px;
+
+            transition: 0.3s;
+        }
+
+        .org-card:hover {
+            border-color: rgba(108,99,255,0.5);
+        }
+
+        .org-header {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+        .org-name {
+            font-size: 34px;
+
+            font-weight: bold;
+        }
+
+        .location {
+            color: #777;
+
+            margin-top: 3px;
+        }
+
+        .org-date {
+            color: #6c63ff;
+
+            font-family: monospace;
+        }
+
+        .org-description {
+            color: #aaa;
+
+            max-width: 900px;
+        }
+
+
+        /* =========================================
+           LOCATION
+        ========================================= */
+
+        .location-section {
+            display: grid;
+
+            grid-template-columns: 0.8fr 1.2fr;
+
+            gap: 25px;
+
+            margin-top: 40px;
+        }
+
+        .location-text {
+            background: #0d1320;
+
+            border: 1px solid #20283a;
+
+            border-radius: 18px;
+
+            padding: 30px;
+        }
+
+        .location-text h3 {
+            font-size: 31px;
+
+            margin: 10px 0 15px;
+        }
+
+        .location-text p {
+            color: #888;
+        }
+
+        #nairobi-map {
+            height: 350px;
+
+            width: 100%;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            border: 1px solid #20283a;
+        }
+
+        .leaflet-popup-content-wrapper,
+        .leaflet-popup-tip {
+            background: #121827;
+
+            color: white;
+        }
+
+        .leaflet-popup-content {
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+        }
+
+
+        /* =========================================
+           TECHNOLOGIES
+        ========================================= */
+
+        .tech-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 15px;
+
+            margin-top: 35px;
+        }
+
+        .tech-card {
+            position: relative;
+
+            padding: 30px;
+
+            background: #0d1320;
+
+            border: 1px solid #20283a;
+
+            border-radius: 15px;
+
+            cursor: pointer;
+
+            overflow: hidden;
+
+            transition: 0.3s ease;
+        }
+
+        .tech-card::before {
+            content: "</>";
+
+            position: absolute;
+
+            right: 15px;
+            top: 8px;
+
+            font-family: monospace;
+
+            font-size: 38px;
+
+            color:
+                rgba(108,99,255,0.07);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-6px);
+
+            border-color: #6c63ff;
+
+            box-shadow:
+                0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        .tech-code {
+            font-family: monospace;
+
+            font-size: 12px;
+
+            color: #6c63ff;
+
+            margin-bottom: 15px;
+        }
+
+        .tech-card h3 {
+            font-size: 23px;
+
+            margin-bottom: 7px;
+        }
+
+        .tech-card p {
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           PROJECT TIMELINE
+        ========================================= */
+
+        .timeline {
+            position: relative;
+
+            margin-top: 50px;
+        }
+
+        .timeline::before {
+            content: "";
+
+            position: absolute;
+
+            left: 20px;
+
+            top: 0;
+
+            height: 100%;
+
+            width: 2px;
+
+            background: #242b3d;
+        }
+
+        .timeline-item {
+            position: relative;
+
+            padding-left: 60px;
+
+            margin-bottom: 45px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+
+            left: 11px;
+
+            top: 5px;
+
+            width: 20px;
+            height: 20px;
+
+            border-radius: 50%;
+
+            background: #6c63ff;
+
+            box-shadow:
+                0 0 20px rgba(108,99,255,0.5);
+        }
+
+        .timeline-card {
+            background: #121827;
+
+            border: 1px solid #20283a;
+
+            border-radius: 15px;
+
+            padding: 27px;
+
+            transition: 0.3s;
+        }
+
+        .timeline-card:hover {
+            border-color: #6c63ff;
+
+            transform: translateX(5px);
+        }
+
+        .timeline-card h3 {
+            margin-bottom: 10px;
+
+            font-size: 24px;
+        }
+
+        .timeline-card p {
+            color: #888;
+        }
+
+        .timeline-code {
+            font-family: monospace;
+
+            color: #6c63ff;
+
+            font-size: 12px;
+
+            margin-bottom: 5px;
+        }
+
+
+        /* =========================================
+           IB SECTION
+        ========================================= */
+
+        .ib-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .ib-card {
+            position: relative;
+
+            background: #121827;
+
+            border: 1px solid #20283a;
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            cursor: pointer;
+
+            overflow: hidden;
+
+            transition: 0.3s;
+        }
+
+        .ib-card:hover {
+            transform: translateY(-5px);
+
+            border-color: #6c63ff;
+        }
+
+        .ib-card::after {
+            content: "IB";
+
+            position: absolute;
+
+            right: -10px;
+            bottom: -25px;
+
+            font-size: 100px;
+
+            font-weight: bold;
+
+            color:
+                rgba(108,99,255,0.04);
+        }
+
+        .ib-card h3 {
+            font-size: 30px;
+
+            margin-bottom: 12px;
+        }
+
+        .ib-card p {
+            color: #888;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           REFLECTIONS
+        ========================================= */
+
+        .reflection-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .reflection-card {
+            background: #121827;
+
+            border: 1px solid #20283a;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .reflection-card:hover {
+            transform: translateY(-5px);
+
+            border-color: #6c63ff;
+        }
+
+        .reflection-card .number {
+            color: #6c63ff;
+
+            font-family: monospace;
+
+            font-size: 13px;
+        }
+
+        .reflection-card h3 {
+            font-size: 23px;
+
+            margin: 10px 0;
+        }
+
+        .reflection-content {
+            max-height: 0;
+
+            overflow: hidden;
+
+            transition:
+                max-height 0.5s ease;
+        }
+
+        .reflection-content p {
+            color: #888;
+
+            padding-top: 15px;
+        }
+
+        .reflection-card.active
+        .reflection-content {
+            max-height: 600px;
+        }
+
+
+        /* =========================================
+           BEFORE / AFTER
+        ========================================= */
+
+        .before-after {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+
+            margin-top: 30px;
+        }
+
+        .change-card {
+            background: #0d1320;
+
+            border: 1px solid #20283a;
+
+            border-radius: 18px;
+
+            padding: 30px;
+        }
+
+        .change-card h3 {
+            color: #6c63ff;
+
+            margin-bottom: 15px;
+        }
+
+        .change-card p {
+            color: #888;
+        }
+
+
+        /* =========================================
+           KEY LEARNINGS
+        ========================================= */
+
+        .learning-list {
+            display: grid;
+
+            gap: 15px;
+        }
+
+        .learning {
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            background: #121827;
+
+            padding: 27px;
+
+            border-radius: 15px;
+
+            border: 1px solid #20283a;
+
+            transition: 0.3s;
+        }
+
+        .learning:hover {
+            border-color: #6c63ff;
+
+            transform: translateX(5px);
+        }
+
+        .learning-number {
+            font-family: monospace;
+
+            font-size: 28px;
+
+            color: #6c63ff;
+
+            font-weight: bold;
+        }
+
+        .learning h3 {
+            font-size: 22px;
+
+            margin-bottom: 4px;
+        }
+
+        .learning p {
+            color: #888;
+        }
+
+
+        /* =========================================
+           TERMINAL
+        ========================================= */
+
+        .terminal {
+            margin-top: 40px;
+
+            background: #080b12;
+
+            border: 1px solid #20283a;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            font-family: monospace;
+        }
+
+        .terminal-header {
+            padding: 12px 18px;
+
+            background: #111623;
+
+            color: #777;
+
+            font-size: 13px;
+        }
+
+        .terminal-body {
+            padding: 25px;
+
+            color: #888;
+
+            font-size: 14px;
+        }
+
+        .terminal-green {
+            color: #6c63ff;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            text-align: center;
+
+            padding: 70px 20px;
+
+            border-top: 1px solid #20283a;
+
+            color: #555;
+        }
+
+        footer strong {
+            color: #888;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .org-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .location-section,
+            .before-after,
+            .reflection-grid,
+            .ib-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 75px 20px;
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .org-card {
+                padding: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================== -->
+
+    <nav>
+
+        <div class="nav-container">
+
+            <div class="logo">
+                Michael<span>.</span>
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#organization">
+                        Organization
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#projects">
+                        Projects
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#ib">
+                        IB
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#reflection">
+                        Reflection
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#learnings">
+                        Learnings
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <header class="hero">
+
+        <div class="hero-grid"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                JUNE 2026 - JULY 2026
+            </div>
+
+            <h1>
+                Michael's<br>
+                <span>Internship Journey</span>
+            </h1>
+
+            <p>
+                Exploring software development, backend systems,
+                databases and enterprise technology at
+                Iansoft Technologies Ltd.
+            </p>
+
+            <a
+                href="#organization"
+                class="scroll-button"
+            >
+                Explore my journey
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         01 ORGANIZATION
+    ========================================== -->
+
+    <section id="organization">
+
+        <div class="section-title">
+
+            <div class="section-number">
+                01 - ORGANIZATION
+            </div>
+
+            <h2>
+                Where I worked
+            </h2>
+
+            <p>
+                The organization, environment and technologies
+                that shaped my internship experience.
+            </p>
+
+        </div>
+
+
+        <div class="org-card">
+
+            <div class="org-header">
+
+                <div>
+
+                    <div class="org-name">
+                        Iansoft Technologies Ltd
+                    </div>
+
+                    <div class="location">
+                        Nairobi, Kenya
+                    </div>
+
+                </div>
+
+                <div class="org-date">
+                    JUN - JUL 2026
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION 1 TEXT -->
+
+            <div class="org-description">
+
+                <p>
+                    Iansoft Technologies Ltd is a technology company based in Nairobi, Kenya, focused on software development and business technology solutions. During my internship, I gained practical experience in backend development, databases, web applications and Microsoft business systems.
+
+I worked with PHP, Laravel, SQL Server, Dynamics 365 Business Central, AL, Linux and Nginx, learning how different technologies connect to create practical business solutions.
+                </p>
+
+            </div>
+
+
+            <!-- MAP -->
+
+            <div class="location-section">
+
+                <div class="location-text">
+
+                    <div class="section-number">
+                        LOCATION
+                    </div>
+
+                    <h3>
+                        Nairobi, Kenya
+                    </h3>
+
+                    <p>
+                        My internship took place in Nairobi,
+                        where I worked in a professional technology
+                        environment and gained practical exposure
+                        to software development and enterprise systems.
+                    </p>
+
+                </div>
+
+
+                <div id="nairobi-map"></div>
+
+            </div>
+
+
+            <!-- TECHNOLOGIES -->
+
+            <div class="tech-grid">
+
+                <div class="tech-card">
+
+                    <div class="tech-code">
+                        01
+                    </div>
+
+                    <h3>
+                        PHP
+                    </h3>
+
+                    <p>
+                        Backend programming
+                    </p>
+
+                </div>
+
+
+                <div class="tech-card">
+
+                    <div class="tech-code">
+                        02
+                    </div>
+
+                    <h3>
+                        Laravel
+                    </h3>
+
+                    <p>
+                        Web application framework
+                    </p>
+
+                </div>
+
+
+                <div class="tech-card">
+
+                    <div class="tech-code">
+                        03
+                    </div>
+
+                    <h3>
+                        SQL Server
+                    </h3>
+
+                    <p>
+                        Relational databases
+                    </p>
+
+                </div>
+
+
+                <div class="tech-card">
+
+                    <div class="tech-code">
+                        04
+                    </div>
+
+                    <h3>
+                        Dynamics 365
+                    </h3>
+
+                    <p>
+                        Enterprise business systems
+                    </p>
+
+                </div>
+
+
+                <div class="tech-card">
+
+                    <div class="tech-code">
+                        05
+                    </div>
+
+                    <h3>
+                        AL
+                    </h3>
+
+                    <p>
+                        Business Central development
+                    </p>
+
+                </div>
+
+
+                <div class="tech-card">
+
+                    <div class="tech-code">
+                        06
+                    </div>
+
+                    <h3>
+                        Linux / Nginx
+                    </h3>
+
+                    <p>
+                        Deployment and hosting
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         02 PROJECTS
+    ========================================== -->
+
+    <section id="projects">
+
+        <div class="section-title">
+
+            <div class="section-number">
+                02 - PROJECTS
+            </div>
+
+            <h2>
+                The technical journey
+            </h2>
+
+            <p>
+                From learning individual technologies
+                to connecting them into a working system.
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <!-- PHP -->
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+
+                    <div class="timeline-code">
+                        MODULE_01
+                    </div>
+
+                    <h3>
+                        PHP & Laravel
+                    </h3>
+
+                    <p>
+                        Backend development using PHP and Laravel this includes building models, routes, and views to power a working web app (a student study matcher tool that pairs students by strengths and weaknesses).
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SQL -->
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+
+                    <div class="timeline-code">
+                        MODULE_02
+                    </div>
+
+                    <h3>
+                        Microsoft SQL Server
+                    </h3>
+
+                    <p>
+                        Setting up and connecting to SQL Server as a database, including creating logins and designing tables with relationships between them
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DATABASE -->
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+
+                    <div class="timeline-code">
+                        MODULE_03
+                    </div>
+
+                    <h3>
+                        Laravel + SQL Server
+                    </h3>
+
+                    <p>
+                        Combining Laravel with SQL Server as the database backend I used this to build parts of an HR system (leave applications and approvals).
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DYNAMICS -->
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+
+                    <div class="timeline-code">
+                        MODULE_04
+                    </div>
+
+                    <h3>
+                        Dynamics 365 & AL
+                    </h3>
+
+                    <p>
+                        Just getting started with Dynamics 365 and the AL language as I am still learning the basics.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DEPLOYMENT -->
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-card">
+
+                    <div class="timeline-code">
+                        MODULE_05
+                    </div>
+
+                    <h3>
+                        Linux, Nginx & Deployment
+                    </h3>
+
+                    <p>
+                        Running and configuring Laravel apps with Nginx, including setting up a local server environment and getting apps ready to deploy.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- TERMINAL -->
+
+        <div class="terminal">
+
+            <div class="terminal-header">
+                internship@iansoft:~$
+            </div>
+
+            <div class="terminal-body">
+
+                <p>
+                    <span class="terminal-green">
+                        >
+                    </span>
+                    internship --status
+                </p>
+
+                <p>
+                    Building practical software development skills...
+                </p>
+
+                <p>
+                    Learning backend systems...
+                </p>
+
+                <p>
+                    Connecting databases...
+                </p>
+
+                <p>
+                    Understanding deployment...
+                </p>
+
+                <p>
+                    <span class="terminal-green">
+                        STATUS: COMPLETE
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         03 IB CONNECTION
+    ========================================== -->
+
+    <section id="ib">
+
+        <div class="section-title">
+
+            <div class="section-number">
+                03 - IB CONNECTION
+            </div>
+
+            <h2>
+                School meets reality
+            </h2>
+
+            <p>
+                How my IB experience influenced the way
+                I approached the internship.
+            </p>
+
+        </div>
+
+
+        <div class="ib-grid">
+
+
+            <!-- TOK -->
+
+            <div class="ib-card">
+
+                <h3>
+                    ToK
+                </h3>
+
+                <p>
+                    My Theory of Knowledge (ToK) learning was also relevant because I had to constantly question how I knew that something was working correctly rather than simply assuming it. When learning unfamiliar technologies, I often had to test, troubleshoot, research, and evaluate different solutions. This reinforced the idea that knowledge in technology is developed through experimentation, evidence, and reflection.
+                </p>
+
+            </div>
+
+
+            <!-- CAS -->
+
+            <div class="ib-card">
+
+                <h3>
+                    CAS
+                </h3>
+
+                <p>
+                    The internship also connected with CAS, particularly through collaboration and learning from people with different levels of experience. It showed me that skills developed through activities outside the classroom, such as communication, teamwork, responsibility, and initiative, are equally important in a professional environment.
+                </p>
+
+            </div>
+
+
+            <!-- EE -->
+
+            <div class="ib-card">
+
+                <h3>
+                    EE
+                </h3>
+
+                <p>
+                    My Extended Essay (EE) work in Computer Science has also made me more aware of how technology can be used to solve real-world problems. My EE focuses on using machine learning to identify patterns in academic performance, and the internship gave me a broader understanding of how data, software, and databases are handled in real applications.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         04 REFLECTION
+    ========================================== -->
+
+    <section id="reflection">
+
+        <div class="section-title">
+
+            <div class="section-number">
+                04 - REFLECTION
+            </div>
+
+            <h2>
+                What changed?
+            </h2>
+
+            <p>
+                Click each section to reveal my reflections
+                from the internship.
+            </p>
+
+        </div>
+
+
+        <div class="reflection-grid">
+
+
+            <!-- QUESTION 4 -->
+
+            <div class="reflection-card">
+
+                <div class="number">
+                    QUESTION_04
+                </div>
+
+                <h3>
+                    How did the internship challenge my thinking?
+                </h3>
+
+                <div class="reflection-content">
+
+                    <p>
+                        I learned that professional software development is more than writing code. Applications depend on databases, servers, deployment, teamwork and real business requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION 5 -->
+
+            <div class="reflection-card">
+
+                <div class="number">
+                    QUESTION_05
+                </div>
+
+                <h3>
+                    What interpersonal and intrapersonal skills did I gain?
+                </h3>
+
+                <div class="reflection-content">
+
+                    <p>
+                        I developed communication, teamwork, independence, adaptability, problem-solving and confidence when working with unfamiliar technologies.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION 6 -->
+
+            <div class="reflection-card">
+
+                <div class="number">
+                    QUESTION_06
+                </div>
+
+                <h3>
+                    How did I work as part of a professional team?
+                </h3>
+
+                <div class="reflection-content">
+
+                    <p>
+                        I worked alongside professional developers, learned to ask questions and take feedback. I also took initiative by researching unfamiliar technologies and working through tasks independently
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION 8 -->
+
+            <div class="reflection-card">
+
+                <div class="number">
+                    QUESTION_08
+                </div>
+
+                <h3>
+                    My contribution to the organization
+                </h3>
+
+                <div class="reflection-content">
+
+                    <p>
+                        As an intern, my main contribution was learning and supporting technical tasks. I gained knowledge that I can share with other students and apply to future technology projects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- BEFORE / AFTER -->
+
+        <div class="before-after">
+
+
+            <div class="change-card">
+
+                <div class="section-number">
+                    BEFORE
+                </div>
+
+                <h3>
+                    My perspective before the internship
+                </h3>
+
+                <p>
+                    Before my Internship placement I believed that work spaces are often draining, and not a fun place, often requiring a high level of skill with no room to learn new things. Additionally, I belived that these settings are always professional which instilled a fear in me with the work force
+                </p>
+
+            </div>
+
+
+            <div class="change-card">
+
+                <div class="section-number">
+                    AFTER
+                </div>
+
+                <h3>
+                    My perspective afterwards
+                </h3>
+
+                <p>
+                    After my internship placement, I learnt that work spaces are also learning spaces, as everyone is there with a common goal (especially in the tech field) and that is to complete the task at hand, additionally the setting was semi formal from clothing, to conversations, which changed my perspective to the work force greatly.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         05 KEY LEARNINGS
+    ========================================== -->
+
+    <section id="learnings">
+
+        <div class="section-title">
+
+            <div class="section-number">
+                05 - KEY LEARNINGS
+            </div>
+
+            <h2>
+                What I take forward
+            </h2>
+
+            <p>
+                Three lessons from the internship that I want
+                to carry into university and my future career.
+            </p>
+
+        </div>
+
+
+        <div class="learning-list">
+
+
+            <!-- LEARNING 1 -->
+
+            <div class="learning">
+
+                <div class="learning-number">
+                    01
+                </div>
+
+                <div>
+
+                    <h3>
+                        Continuous Learning
+                    </h3>
+
+                    <p>
+                        Technology constantly changes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- LEARNING 2 -->
+
+            <div class="learning">
+
+                <div class="learning-number">
+                    02
+                </div>
+
+                <div>
+
+                    <h3>
+                        Understanding Systems
+                    </h3>
+
+                    <p>
+                        Software is more than individual code.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- LEARNING 3 -->
+
+            <div class="learning">
+
+                <div class="learning-number">
+                    03
+                </div>
+
+                <div>
+
+                    <h3>
+                        Communication & Teamwork
+                    </h3>
+
+                    <p>
+                        Technical skills work best when combined with teamwork.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FINAL REFLECTION
+    ========================================== -->
+
+    <section>
+
+        <div class="section-title">
+
+            <div class="section-number">
+                FINAL REFLECTION
+            </div>
+
+            <h2>
+                What did I actually take away?
+            </h2>
+
+        </div>
+
+
+        <div class="org-card">
+
+            <p
+                style="
+                color:#999;
+                font-size:18px;
+                max-width:850px;
+                "
+            >
+                When I think about this question I often do not know what to say, is what I wouldve said if I didnt actively participate in my internship. Throughout the five weeks at Iansoft technologies it taught me to look at different perspectives especially when approaching technology (code) because there will never be a constant solution to a problem. Additionally, I learnt that the use of AI is actively encouraged in such spaces which came as a surprise, but it also taught me how to utilize AI ethically, whilst maintaining code integrity. Furthermore, it gave me career clarity, allowing me to understand the field that I aim to pursue in the future being software engineering/computer science, this clarity will allow me to work accordingly in the future serving as motivation to come back into the work force. Lastly, I am greatful to Iansoft technologies for giving me a space to learn and grow whilst supporting me throughout my whole journey as it was a very interesting, rough, and new experience (waking up earky for work).
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+        <p>
+            <strong>Michael's Internship Journey</strong>
+        </p>
+
+        <p>
+            Iansoft Technologies Ltd · Nairobi, Kenya · 2026
+        </p>
+
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+
+    <script>
+
+        /* =========================================
+           NAIROBI MAP
+        ========================================= */
+
+        const nairobi = [
+            -1.286389,
+            36.817223
+        ];
+
+        const map =
+            L.map("nairobi-map")
+            .setView(nairobi, 12);
+
+
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution:
+                    "&copy; OpenStreetMap contributors"
+            }
+        ).addTo(map);
+
+
+        const marker =
+            L.marker(nairobi)
+            .addTo(map);
+
+
+        marker.bindPopup(
+            "<strong>Iansoft Technologies Ltd</strong><br>" +
+            "Nairobi, Kenya"
+        ).openPopup();
+
+
+
+        /* =========================================
+           REFLECTION ACCORDION
+        ========================================= */
+
+        const reflectionCards =
+            document.querySelectorAll(
+                ".reflection-card"
+            );
+
+
+        reflectionCards.forEach(card => {
+
+            card.addEventListener(
+                "click",
+                () => {
+
+                    card.classList.toggle(
+                        "active"
+                    );
+
+                }
+            );
+
+        });
+
+
+
+        /* =========================================
+           NAVIGATION ACTIVE STATE
+        ========================================= */
+
+        const sections =
+            document.querySelectorAll(
+                "section"
+            );
+
+        const navLinks =
+            document.querySelectorAll(
+                ".nav-links a"
+            );
+
+
+        window.addEventListener(
+            "scroll",
+            () => {
+
+                let current = "";
+
+
+                sections.forEach(
+                    section => {
+
+                        const sectionTop =
+                            section.offsetTop - 180;
+
+
+                        if (
+                            window.scrollY >=
+                            sectionTop
+                        ) {
+
+                            current =
+                                section.getAttribute(
+                                    "id"
+                                );
+
+                        }
+
+                    }
+                );
+
+
+                navLinks.forEach(
+                    link => {
+
+                        link.style.color =
+                            "#888";
+
+
+                        if (
+                            link.getAttribute(
+                                "href"
+                            ) ===
+                            "#" + current
+                        ) {
+
+                            link.style.color =
+                                "white";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* =========================================
+           SCROLL REVEAL
+        ========================================= */
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(
+                        entry => {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target.style.opacity =
+                                    "1";
+
+                                entry.target.style.transform =
+                                    "translateY(0)";
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: 0.1
+                }
+            );
+
+
+        document
+            .querySelectorAll(
+                ".org-card, " +
+                ".timeline-item, " +
+                ".reflection-card, " +
+                ".ib-card, " +
+                ".learning, " +
+                ".change-card"
+            )
+            .forEach(
+                element => {
+
+                    element.style.opacity =
+                        "0";
+
+                    element.style.transform =
+                        "translateY(30px)";
+
+                    element.style.transition =
+                        "opacity 0.7s ease, " +
+                        "transform 0.7s ease";
+
+                    observer.observe(
+                        element
+                    );
+
+                }
+            );
+
+    </script>
+
+</body>
+
+</html>
